@@ -24,18 +24,18 @@
   "web_accessible_resources" : [
     {
       "resources": [
-        "assests/bookmark.png",
-        "assests/play.png",
-        "assests/delete.png"
+        "assets/bookmark.png",
+        "assets/play.png",
+        "assets/delete.png"
       ],
       "matches" : ["<all_urls>"]
     }
   ],
   "action": {
     "default_icon": {
-      "16": "assests/ext-icon.png",
-      "24": "assests/ext-icon.png",
-      "32": "assests/ext-icon.png"
+      "16": "assets/ext-icon.png",
+      "24": "assets/ext-icon.png",
+      "32": "assets/ext-icon.png"
     },
     "default_popup": "index.html",
     "default_title": "Problem Tracker."
