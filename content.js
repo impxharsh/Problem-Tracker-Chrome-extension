@@ -20,9 +20,11 @@ function addBookmarkButton(){
     bookmarkButton.src = bookmarkIconURL;
     bookmarkButton.style.height = "30px";
     bookmarkButton.style.width = "30px";
-
+    bookmarkButton.style.cursor = "pointer";
 
     const problemTitle = document.getElementsByClassName("flex flex-wrap items-start justify-between gap-3")[0];
+
+    if(!problemTitle) return;
 
     problemTitle.insertAdjacentElement("afterend", bookmarkButton);
 
@@ -44,7 +46,7 @@ async function addNewBookmarkHandler(){
   }
 
   const updatedBookmarks = [...currentBookmarks, bookmarkobj];
-  chrome.storage.sync.set({PROBLEM_KEY: updatedBookmarks}, () => {
+  chrome.storage.sync.set({[PROBLEM_KEY]: updatedBookmarks}, () => {
     console.log("updated bookmark succesfully to ", updatedBookmarks);
   })
 }
