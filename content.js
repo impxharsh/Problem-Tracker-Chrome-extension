@@ -1,8 +1,20 @@
 const bookmarkIconURL = chrome.runtime.getURL("assets/bookmark.png");
 const PROBLEM_KEY = "PROBLEM_KEY";
-window.addEventListener("load", addBookmarkButton);
+
+const observer = new MutationObserver(() => {
+  addBookmarkButton();
+});
+
+observer.observe(document.body, {childList: true, subtree: true});
+
+function onProblemPage(){
+  return window.location.pathname.startsWith("/problems/");
+}
 
 function addBookmarkButton(){
+
+    if(!onProblemPage() || document.getElementById("add-bookmark-button")) return;
+
     const bookmarkButton = document.createElement("img");
     bookmarkButton.id = "add-bookmark-button";
     bookmarkButton.src = bookmarkIconURL;
