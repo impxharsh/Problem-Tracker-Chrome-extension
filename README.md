@@ -34,6 +34,7 @@ problem-tracker/
     ├── bookmark.png    # Interactive in-page button asset
     ├── play.png        # Launch redirect button asset
     └── delete.png      # Action clean removal asset
+```
 
 ## Requirements
 ### Knowledge
